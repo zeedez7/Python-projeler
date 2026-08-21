@@ -1,6 +1,6 @@
 # coding=utf-8
 
-from baglanti import islem
+from baglanti import baglan, islem
 
 # TABLOYA VERİ EKLEME
 # tablomuza veri ekleme kısmı en kolayı parantez içinde ad.soyad kısımlarını yazmayadabilirdik
@@ -23,3 +23,6 @@ islem.execute('''INSERT INTO ogrenci VALUES (?,?,?,?)''', (ogr_ad, ogr_soyad, og
 islem.execute("select * from ogrenci")
 for i in islem.fetchall():
     print(i)
+
+baglan.commit()
+baglan.close()

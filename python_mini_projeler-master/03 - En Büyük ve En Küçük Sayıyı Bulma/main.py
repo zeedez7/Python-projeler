@@ -14,9 +14,7 @@ while flag:
             flag = False
         else:
             sayilar.append(float(a))
-    except SyntaxError:
-        print("HATA: Yalnızca sayı girin !")
-    except NameError:
+    except ValueError:
         print("HATA: Yalnızca sayı girin !")
 
 try:
@@ -38,7 +36,7 @@ for sayi in sayilar:
         en_kucuk = sayi
     toplam += sayi
 
-ortalama = toplam / len(sayilar)
+ortalama = toplam / len(sayilar) if sayilar else "yok"
 
 print("\nen büyük sayı = {}\n" \
       "en küçük sayı = {}\n" \

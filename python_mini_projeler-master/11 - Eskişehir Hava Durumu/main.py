@@ -9,10 +9,12 @@ import re
 import requests
 
 url = "http://www.havadurumu15gunluk.net/havadurumu/eskisehir-hava-durumu-15-gunluk.html"
-site = requests.get(url).content.decode('utf-8')
+response = requests.get(url, timeout=10)
+response.raise_for_status()
+site = response.text
 
-r_gunduz = '<td width="45">&nbsp;&nbsp;(-?\d+)°C</td>'
-r_gece = '<td width="45">&nbsp;(-?\d+)°C</td>'
+r_gunduz = r'<td width="45">&nbsp;&nbsp;(-?\d+)°C</td>'
+r_gece = r'<td width="45">&nbsp;(-?\d+)°C</td>'
 r_gun = '<td width="70" nowrap="nowrap">(.*)</td>'
 r_tarih = '<td width="75" nowrap="nowrap">(.*)</td>'
 r_aciklama = '<img src="/havadurumu/images/trans.gif" alt="Eskişehir Hava durumu 15 günlük" width="1" height="1" />(.*)</div>'

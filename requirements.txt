@@ -1,0 +1,5 @@
+beautifulsoup4>=4.10,<5
+feedparser>=6,<7
+pymongo>=4,<5
+PyQt5>=5.15,<6
+requests>=2.27,<3

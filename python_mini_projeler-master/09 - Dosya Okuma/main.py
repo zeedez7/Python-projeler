@@ -1,4 +1,5 @@
 # coding=utf-8
+from pathlib import Path
 
 """
     Dosya okuma ve yazma işlemleri
@@ -7,7 +8,8 @@
 
 # Yazmak için dosya oluştur
 
-dosya = open('notlar.text', 'w')
+dosya_yolu = Path(__file__).with_name('notlar.text')
+dosya = dosya_yolu.open('w', encoding='utf-8')
 
 notlar = {
     "ali": 45,
@@ -25,7 +27,7 @@ for item in notlar.items():
 dosya.close()
 
 # Dosyayı okumak için tekrar açtık
-dosya = open('notlar.text', 'r')
+dosya = dosya_yolu.open('r', encoding='utf-8')
 for i in dosya.readlines():
     print(i)
 

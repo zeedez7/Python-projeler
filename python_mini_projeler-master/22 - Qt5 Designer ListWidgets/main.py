@@ -1,3 +1,4 @@
+import os
 import sys
 
 from PyQt5 import uic
@@ -54,7 +55,7 @@ class MainWindow(QMainWindow):
     def __init__(self, flags=None, *args, **kwargs):
         super().__init__(flags, *args, **kwargs)
 
-        uic.loadUi('form.ui', self)
+        uic.loadUi(os.path.join(os.path.dirname(__file__), 'form.ui'), self)
         self.initialise()
 
     def initialise(self):

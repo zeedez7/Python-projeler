@@ -1,7 +1,34 @@
-try:
-    import Tkinter as tk
-except ImportError:
-    import tkinter as tk
+import ast
+import operator
+import tkinter as tk
+
+
+OPERATORS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+
+
+def calculate(expression):
+    """Evaluate only the arithmetic syntax supported by the calculator."""
+    def evaluate_node(node):
+        if isinstance(node, ast.Expression):
+            return evaluate_node(node.body)
+        if isinstance(node, ast.Constant) and type(node.value) in (int, float):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in OPERATORS:
+            return OPERATORS[type(node.op)](
+                evaluate_node(node.left), evaluate_node(node.right)
+            )
+        if isinstance(node, ast.UnaryOp) and type(node.op) in OPERATORS:
+            return OPERATORS[type(node.op)](evaluate_node(node.operand))
+        raise ValueError("Geçersiz ifade")
+
+    return evaluate_node(ast.parse(expression, mode="eval"))
 
 
 class Calculator:
@@ -22,7 +49,7 @@ class Calculator:
 
     def evaluate(self):
         try:
-            result = eval(self.get())
+            result = calculate(self.get())
         except Exception as ex:
             result = ex
 

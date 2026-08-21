@@ -13,7 +13,7 @@ __EVENTVALIDATION = "SZoOvRm/1D21CNnQgOmb70D7USWwpgdTDuB3r5vD8JO3kOGvTAxu93dC3/p
 def get_data(year, month, day):
     url = 'http://www.ordutb.org.tr/grafik/4069'
     day = "0{}".format(day) if day < 10 else day
-    month = "0{}".format(month) if month < 10 else day
+    month = "0{}".format(month) if month < 10 else month
     payload = {
         "__EVENTTARGET": __EVENTTARGET,
         "__VIEWSTATE": __VIEWSTATE,
@@ -22,7 +22,8 @@ def get_data(year, month, day):
         "ctl00$ContentPlaceHolder1$DropDownAy": month,
         "ctl00$ContentPlaceHolder1$DropDownYil": year,
     }
-    response = requests.post(url, payload)
+    response = requests.post(url, data=payload, timeout=10)
+    response.raise_for_status()
     content = response.content
     soup = BeautifulSoup(content, 'html.parser')
     result = soup.select('.js_slide .highchart1 td')

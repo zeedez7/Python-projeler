@@ -18,9 +18,10 @@ class AppMainWindow(QMainWindow):
     lw_list: QListWidget
     list_data = list()
 
-    _path_form = 'ui/form.ui'
-    _path_all = 'data/all.json'
-    _path_checked = 'data/checked.json'
+    _base_path = os.path.dirname(os.path.abspath(__file__))
+    _path_form = os.path.join(_base_path, 'ui', 'form.ui')
+    _path_all = os.path.join(_base_path, 'data', 'all.json')
+    _path_checked = os.path.join(_base_path, 'data', 'checked.json')
 
     def __init__(self, flags=None, *args, **kwargs):
         super().__init__(flags, *args, **kwargs)
@@ -33,8 +34,7 @@ class AppMainWindow(QMainWindow):
         self.initialise_widgets()
 
     def initialise_ui(self):
-        with open(self.path_form) as fp:
-            uic.loadUi(self.path_form, self)
+        uic.loadUi(self.path_form, self)
 
     def initialise_data(self):
         with open(self.path_all, 'r') as fp_all, open(self.path_checked) as fp_checked:
@@ -89,7 +89,7 @@ class AppMainWindow(QMainWindow):
 
     @property
     def path_form(self):
-        if not os.path.isfile(self._path_all):
+        if not os.path.isfile(self._path_form):
             raise Exception('Cannot start without a ui file')
         return self._path_form
 

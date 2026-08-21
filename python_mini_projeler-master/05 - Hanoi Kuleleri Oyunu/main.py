@@ -10,7 +10,8 @@
 
 
 def hanoi(n, s, t, b):
-    assert n > 0
+    if n <= 0:
+        raise ValueError("Disk sayısı pozitif olmalıdır")
     if n == 1:
         print('move', s, 'to', t)
     else:
@@ -20,4 +21,4 @@ def hanoi(n, s, t, b):
 
 
 if __name__ == '__main__':
-    hanoi(7, 1, 2, 1)
+    hanoi(7, 1, 3, 2)

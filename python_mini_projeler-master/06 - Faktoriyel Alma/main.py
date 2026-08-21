@@ -6,6 +6,8 @@
 
 
 def fact(sayi):
+    if sayi < 0:
+        raise ValueError("Faktöriyel negatif sayılar için tanımlı değildir")
     if sayi <= 1:
         return 1
     else:

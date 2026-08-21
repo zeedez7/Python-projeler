@@ -8,11 +8,12 @@
 """
 
 import sqlite3
+from pathlib import Path
 
 # BAĞLANMA
 # okul.db adında yeni bir veri tabanı oluşturduk
 # baglanmak için
-baglan = sqlite3.connect("okul.db")
+baglan = sqlite3.connect(Path(__file__).with_name("okul.db"))
 
 # baglandığımız veri tabanı üzerinde işlemler yapmak için
 # cursor fonksiyonunu kullanıyoruz hala da ne işe yaradığını bilmiyorum
